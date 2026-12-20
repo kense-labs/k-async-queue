@@ -1,6 +1,6 @@
 # k-async-queue
 
-K0156 · 多生产者队列 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0156 · 多生产者队列 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界多生产者环形队列，提供非阻塞背压入队、关闭拒收与严格 FIFO 出队，满队列时绝不覆盖未读队首。
 
@@ -11,7 +11,7 @@ K0156 · 多生产者队列 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import async_queue;`：
 
 ```sh
-k add kense-labs/k-async-queue --version "^0.1.0"
+k add kense-labs/k-async-queue --version "^0.1.1"
 k lock
 k audit
 ```
