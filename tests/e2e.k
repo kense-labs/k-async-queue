@@ -19,5 +19,11 @@ fn main() {
     // 03: closed queue rejects new enqueue
     async_queue::close_queue(q);
     assert(async_queue::try_enqueue(q, 40) == 1);
+
+    // 04: dequeue on empty & diagnostics
+    let rc_empty = async_queue::try_dequeue(q, v);
+    assert(rc_empty == 3 && async_queue::queue_diagnostic(rc_empty) == "queue empty");
+    assert(async_queue::queue_diagnostic(0) == "ok");
+    assert(async_queue::queue_diagnostic(1) == "queue closed or invalid cap");
     print("E2E OK");
 }
