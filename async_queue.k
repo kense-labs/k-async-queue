@@ -1,6 +1,6 @@
 namespace async_queue;
 import std;
-import .internal.core;
+import .internal.async_queue_core;
 
 struct MpscQueue {
     cap:    i64     = 16,
@@ -22,7 +22,7 @@ fn try_enqueue(q: MpscQueue&, val: i64) -> i64 {
     if q.closed || q.cap < 1 || q.cap > 16 { return 1; }
     if q.len >= q.cap { return 2; }
     q.buf[q.tail] = val;
-    q.tail = core::wrap_inc(q.tail, q.cap);
+    q.tail = async_queue_core::wrap_inc(q.tail, q.cap);
     q.len += 1;
     return 0;
 }
@@ -31,7 +31,7 @@ fn try_dequeue(q: MpscQueue&, out: i64&) -> i64 {
     out = 0;
     if q.len == 0 { return 3; }
     out = q.buf[q.head];
-    q.head = core::wrap_inc(q.head, q.cap);
+    q.head = async_queue_core::wrap_inc(q.head, q.cap);
     q.len -= 1;
     return 0;
 }

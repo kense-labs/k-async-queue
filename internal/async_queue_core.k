@@ -1,4 +1,4 @@
-namespace core;
+namespace async_queue_core;
 import std;
 
 fn wrap_inc(idx: i64, cap: i64) -> i64 {
