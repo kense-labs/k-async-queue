@@ -31,4 +31,14 @@ fn main() {
             }
         }
     }
+    var qx = async_queue::MpscQueue { cap: 2, .. };
+    var pv: i64 = 0;
+    let _ = async_queue::try_enqueue(qx, 7);
+    let _ = async_queue::try_enqueue(qx, 8);
+    let ex_ok = async_queue::queue_len(qx) == 2 && async_queue::is_full(qx) && !async_queue::is_empty(qx)
+        && async_queue::peek_front(qx, pv) == 0 && pv == 7;
+    async_queue::close_queue(qx);
+    let cl_ok = async_queue::is_closed(qx);
+    async_queue::reset(qx);
+    law(k, true, ex_ok && cl_ok, ex_ok && cl_ok && async_queue::is_empty(qx) && !async_queue::is_closed(qx));
 }

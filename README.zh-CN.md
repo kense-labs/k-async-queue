@@ -32,7 +32,7 @@ k audit
 import async_queue;
 ```
 
-完整的可运行端到端调用示例（含正常流程、错误诊断与隔离重放）请参见 [`tests/e2e.k`](tests/e2e.k)。
+完整的可运行端到端调用示例（含 `try_enqueue`、`try_dequeue`、`peek_front`、`close_queue`、`queue_len`、`is_empty`、`is_full`、`is_closed` 与 `reset`）请参见 [`tests/e2e.k`](tests/e2e.k)。
 
 ## 测试覆盖率与形式化验证
 

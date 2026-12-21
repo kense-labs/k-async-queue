@@ -32,7 +32,7 @@ Import the root module in your K source file:
 import async_queue;
 ```
 
-See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering `try_enqueue`, `try_dequeue`, `peek_front`, `close_queue`, `queue_len`, `is_empty`, `is_full`, `is_closed`, and `reset`.
 
 ## Verification & Quality Gates
 

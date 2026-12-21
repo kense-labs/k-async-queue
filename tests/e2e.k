@@ -25,5 +25,11 @@ fn main() {
     assert(rc_empty == 3 && async_queue::queue_diagnostic(rc_empty) == "queue empty");
     assert(async_queue::queue_diagnostic(0) == "ok");
     assert(async_queue::queue_diagnostic(1) == "queue closed or invalid cap");
+
+    // 05: peek, len, state helpers, reset
+    assert(async_queue::is_closed(q) && async_queue::is_empty(q) && async_queue::queue_len(q) == 0);
+    async_queue::reset(q);
+    assert(!async_queue::is_closed(q) && async_queue::try_enqueue(q, 55) == 0 && async_queue::try_enqueue(q, 66) == 0);
+    assert(async_queue::is_full(q) && async_queue::queue_len(q) == 2 && async_queue::peek_front(q, v) == 0 && v == 55);
     print("E2E OK");
 }

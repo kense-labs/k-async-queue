@@ -3,8 +3,16 @@
 建议导入名为 `async_queue`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-try_enqueue(input, options) -> Result
-queue_diagnostic(error) -> Diagnostic
+try_enqueue(q: MpscQueue&, val: i64) -> i64
+try_dequeue(q: MpscQueue&, out: i64&) -> i64
+peek_front(q: MpscQueue&, out: i64&) -> i64
+close_queue(q: MpscQueue&)
+queue_len(q: MpscQueue&) -> i64
+is_empty(q: MpscQueue&) -> bool
+is_full(q: MpscQueue&) -> bool
+is_closed(q: MpscQueue&) -> bool
+reset(q: MpscQueue&)
+queue_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

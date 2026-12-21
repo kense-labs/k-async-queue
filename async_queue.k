@@ -39,3 +39,22 @@ inline fn try_dequeue(q: MpscQueue&, out: i64&) -> i64 {
 inline fn close_queue(q: MpscQueue&) {
     q.closed = true;
 }
+
+inline fn peek_front(q: MpscQueue&, out: i64&) -> i64 {
+    out = 0;
+    if q.len == 0 { return 3; }
+    out = q.buf[(q.head) & 15];
+    return 0;
+}
+
+inline fn queue_len(q: MpscQueue&) -> i64 { return q.len; }
+inline fn is_empty(q: MpscQueue&) -> bool { return q.len == 0; }
+inline fn is_full(q: MpscQueue&) -> bool { return q.len >= q.cap; }
+inline fn is_closed(q: MpscQueue&) -> bool { return q.closed; }
+
+inline fn reset(q: MpscQueue&) {
+    q.head = 0;
+    q.tail = 0;
+    q.len = 0;
+    q.closed = false;
+}
