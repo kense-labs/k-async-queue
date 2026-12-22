@@ -4,5 +4,12 @@
   "mutant": [
     "if q.len >= q.cap",
     "if q.len > q.cap"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 25,
+    "prefix": 24,
+    "previousFull": 24,
+    "previousSource": "acb0f51fe9ff6f91fbab5fbd4ea1d704ebfea456",
+    "preservedRowsSha256": "39bec8bc02fcc02d9e5bcb49d23b8da67a6f0c2a13852efacb093821d360f232"
+  }
 }
