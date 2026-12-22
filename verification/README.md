@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `acb0f51fe9ff6f91fbab5fbd4ea1d704ebfea456`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e71fc0f2b61cc35335fdbfffa6e13449a3f425b1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有界多生产者环形队列，提供非阻塞背压入队、关闭拒收与严格 FIFO 出队，满队列时绝不覆盖未读队首。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 6 个，为假的有 18 个。
+- [独立判据及枚举](model.k) 生成 25 个观察值，期望为真的有 7 个，为假的有 18 个。
 - 输入边界为容量 1..4、开/关状态与已有长度 0..容量下执行入队，核对满队拒绝、关闭拒收与出队顺序保真。
-- 契约文件 SHA-256 为 `560e741031d45d6d1864bf3a4875c389ee2043705be23aa3128f19367dc9507b`。
+- 契约文件 SHA-256 为 `b212b83b9e7cd33a724dd4cc341a86dff949b23699b9f777d176f4b40fefff78`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
-VERDICT: PASS
 states: 49 generated, 25 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=24 Evaluate=24
+VERDICT: PASS
+states: 51 generated, 26 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=25 Evaluate=25
 VERDICT: PASS
 ```
 
